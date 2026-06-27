@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>IS Computer Deployment Tracking and Evaluation Sheet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  :root{
+    --blue:#2c64a8;
+    --border:#222;
+    --dashed:#cfcfcf;
+    --muted:#f6f6f6;
+  }
+
+  body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin:20px;
+    background: #fff;
+    color:#111;
+  }
+
+  .sheet{
+    max-width:1200px;
+    margin:0 auto;
+    border:3px solid var(--border);
+    padding:14px;
+    position:relative;
+  }
+
+  h1.title{
+    text-align:center;
+    margin:0 0 6px 0;
+    font-size:22px;
+    font-weight:700;
+  }
+  .company-name{
+    text-align:center;
+    font-size:14px;
+    font-weight:700;
+    margin:0 0 14px 0;
+    color:#cc0000;
+  }
+
+  table.top{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:14px;
+  }
+  table.top th, table.top td{
+    border:1px solid var(--border);
+    padding:6px;
+    font-size:13px;
+  }
+  table.top th{
+    background:var(--muted);
+    text-align:left;
+    font-weight:700;
+  }
+  .sub-table{
+    width:100%;
+    border-collapse:collapse;
+  }
+  .sub-table td{ padding:4px; border:none; }
+
+  .registration{
+    border:2px solid var(--border);
+    padding:12px;
+  }
+  .reg-title{
+    text-align:center;
+    font-weight:700;
+    margin:0 0 10px 0;
+    font-size:18px;
+  }
+
+  table.reg{
+    width:100%;
+    border-collapse:collapse;
+  }
+  table.reg th, table.reg td{
+    border:1px solid var(--border);
+    padding:12px;
+    vertical-align:middle;
+  }
+  table.reg th{
+    background:#f2f2f2;
+    font-weight:700;
+    text-align:left;
+    font-size:13px;
+  }
+
+  .section-name{ width:18%; text-align:center; font-weight:600; color:#333; }
+  .details{ width:44%; }
+  .dates{ width:12%; text-align:center; font-size:12px; color:#333; font-weight:600; }
+  .performed{ width:14%; text-align:center; }
+  .action{ width:12%; text-align:center; }
+
+  .row { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+  .small-label{ min-width:80px; color:#333; font-size:13px; }
+  input[type="text"], input[type="date"], input[type="datetime-local"], select{
+    padding:6px 8px;
+    border:1px solid #999;
+    border-radius:2px;
+    font-size:13px;
+  }
+  input[type="checkbox"]{ transform:scale(1.05); margin-right:6px; }
+  .muted { color:#666; font-size:13px; }
+
+  .section-perform {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+  }
+
+  .signature-preview {
+    width:120px;
+    height:60px;
+    border:1px solid #ccc;
+    border-radius:4px;
+    background:#f9f9f9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-size:11px;
+    color:#999;
+    position:relative;
+  }
+
+  .signature-preview img {
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+  }
+
+  .signature-preview.has-image {
+    background:#fff;
+  }
+
+  .signature-input {
+    font-size:11px;
+    padding:4px;
+    display:block;
+  }
+
+  .signature-input.hidden {
+    display:none;
+  }
+
+  .signature-clear {
+    font-size:10px;
+    color:#666;
+    text-decoration:underline;
+    cursor:pointer;
+    margin-top:4px;
+  }
+
+  .appwiz-upload{
+    padding:12px;
+    text-align:center;
+  }
+  .appwiz-preview{
+    width:100%;
+    min-height:220px;
+    max-height:480px;
+    border:1px solid #ccc;
+    border-radius:4px;
+    background:#f9f9f9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    margin:8px 0;
+    font-size:12px;
+    color:#999;
+  }
+  .appwiz-preview img{
+    max-width:100%;
+    max-height:480px;
+    object-fit:contain;
+  }
+  .appwiz-preview.has-image{
+    background:#fff;
+  }
+  .appwiz-input{
+    font-size:12px;
+    margin-top:6px;
+  }
+  .appwiz-hint{
+    font-size:12px;
+    color:#666;
+    margin:0 0 6px 0;
+  }
+
+  .section-save {
+    padding:8px 12px;
+    background:var(--blue);
+    color:white;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    font-weight:700;
+    font-size:13px;
+  }
+
+  .dotted-box{ border:1px dashed var(--dashed); padding:10px; }
+
+  .evaluation-section{ margin-top:14px; }
+
+  table.eval{
+    width:100%;
+    border-collapse:collapse;
+  }
+  table.eval th, table.eval td{
+    border:1px solid var(--border);
+    padding:6px 8px;
+    vertical-align:middle;
+    font-size:13px;
+  }
+  table.eval th{
+    background:#f2f2f2;
+    font-weight:700;
+    text-align:center;
+  }
+  table.eval .eval-section{ width:12%; text-align:center; font-weight:600; color:#333; }
+  table.eval .eval-point{ width:22%; }
+  table.eval .eval-check{ width:8%; text-align:center; }
+  table.eval .eval-dt{ width:10%; }
+  table.eval input[type="text"],
+  table.eval input[type="datetime-local"]{
+    width:100%;
+    box-sizing:border-box;
+    padding:4px 6px;
+    font-size:12px;
+  }
+  table.eval .eval-line{
+    border:none;
+    border-bottom:1px solid #999;
+    border-radius:0;
+    background:transparent;
+  }
+  table.eval .eval-dt-display{
+    font-size:12px;
+    color:#333;
+    white-space:nowrap;
+  }
+  table.eval .eval-dt-display.hidden{
+    display:none;
+  }
+  table.eval .eval-remarks input{
+    width:100%;
+    box-sizing:border-box;
+    border:none;
+    border-bottom:1px solid #999;
+    border-radius:0;
+    background:transparent;
+    padding:4px 2px;
+    font-size:12px;
+  }
+
+  .dates .eval-dt-display{
+    font-size:12px;
+    color:#333;
+    white-space:nowrap;
+  }
+  .dates .eval-dt-display.hidden{
+    display:none;
+  }
+
+  table.eval-old .eval-point-col{ width:55%; }
+  table.eval-old .eval-check{ width:12%; }
+  table.eval-old .eval-dt{ width:33%; }
+  table.eval-old .old-section-head{
+    background:#f9f9f9;
+    font-weight:700;
+    text-align:left;
+    font-size:13px;
+  }
+  table.eval-old .old-item-label{
+    padding-left:18px;
+  }
+  td.eval-merged-empty{
+    border-left:none;
+    border-top:none;
+    background:transparent;
+    padding:0;
+  }
+
+  table.eval-old{
+    width:100%;
+    table-layout:fixed;
+  }
+
+  .old-signoff{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:14px;
+  }
+  table.signoff{
+    border-collapse:collapse;
+    width:420px;
+  }
+  table.signoff td{
+    border:1px solid var(--border);
+    padding:10px;
+    text-align:center;
+    vertical-align:top;
+    width:33%;
+  }
+  table.signoff .sig-label{
+    font-size:12px;
+    font-weight:700;
+    margin-top:8px;
+  }
+
+  @media (max-width:900px){
+    .section-perform{ flex-direction:column; align-items:flex-start; gap:6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <h1 class="title">IS Computer Deployment Tracking and Evaluation Sheet</h1>
+  <p class="company-name">TAIYO YUDEN (PHILIPPINES), INC.</p>
+
+  <form id="deployForm" autocomplete="off">
+    <table class="top">
+      <tr>
+        <th style="width:10%;">Date</th>
+        <th style="width:32%;">Device Name</th>
+        <th style="width:16%;">Department</th>
+        <th style="width:18%;">Custodian / User</th>
+        <th style="width:16%;">Location</th>
+        <th style="width:8%;">IS Request No.</th>
+      </tr>
+      <tr>
+        <td><input id="formDate" name="date" type="date" style="width:100%; box-sizing:border-box;" /></td>
+
+        <td>
+          <table class="sub-table">
+            <tr>
+              <td style="text-align:center;font-weight:700;">OLD PC Name</td>
+              <td style="text-align:center;font-weight:700;">NEW PC Name</td>
+            </tr>
+            <tr>
+              <td><input id="old_device" name="old_device" type="text" placeholder="Old..." style="width:100%; box-sizing:border-box;" /></td>
+              <td><input id="new_device" name="new_device" type="text" placeholder="New..." style="width:100%; box-sizing:border-box;" /></td>
+            </tr>
+          </table>
+        </td>
+
+        <td><input id="department" name="department" type="text" style="width:100%; box-sizing:border-box;" /></td>
+        <td><input id="custodian" name="custodian" type="text" style="width:100%; box-sizing:border-box;" /></td>
+        <td><input id="location" name="location" type="text" style="width:100%; box-sizing:border-box;" /></td>
+        <td><input id="request_no" name="request_no" type="text" style="width:100%; box-sizing:border-box;" /></td>
+      </tr>
+    </table>
+
+    <div class="registration registration-section">
+      <p class="reg-title">[ Device Registration ]</p>
+
+      <table class="reg">
+        <tr>
+          <th style="width:18%;">Section</th>
+          <th style="width:44%;">Details / Remarks</th>
+          <th style="width:14%;">Date &amp; Time</th>
+          <th style="width:14%;">Performed By</th>
+          <th style="width:10%;">Action</th>
+        </tr>
+
+        <!-- WW Asset Registration -->
+        <tr id="assetRow">
+          <td class="section-name">WW Asset Registration</td>
+          <td class="details">
+            <div class="dotted-box">
+              <div class="row">
+                <div class="small-label">HW No.</div>
+                <input id="hw_no" type="text" name="hw_no" placeholder="Hardware number" style="flex:1" />
+              </div>
+
+              <div class="row" style="align-items:center;">
+                <label><input id="has_os" type="checkbox" name="has_os" /> OS</label>
+                <select id="osSelect" name="os" style="min-width:160px;">
+                  <option value="">-- select OS --</option>
+				  <option>Win 11 OEM</option>
+                  <option>Windows 10 OEM</option>
+                </select>
+              </div>
+
+              <div class="row">
+                <label><input id="has_office" type="checkbox" name="has_office" /> MS Office</label>
+                <select id="office" name="office" style="min-width:160px;">
+                  <option value="">-- select Office --</option>
+				  <option>MS OFFICE 2024 STD</option>
+				  <option>MS OFFICE 2021</option>
+                  <option>MS OFFICE 2019 STD</option>
+                  <option>DEV CAL2022</option>
+                </select>
+              </div>
+
+              <div class="row">
+                <label><input id="others_checkbox" type="checkbox" name="others_checkbox" /> Others</label>
+                <input id="others_text" type="text" name="others_text" placeholder="Others" style="flex:1" />
+              </div>
+            </div>
+          </td>
+
+          <td class="dates">
+            <span class="eval-dt-display hidden" id="asset_reg_dt"></span>
+          </td>
+
+          <td class="performed">
+            <div class="section-perform">
+              <div class="signature-preview" id="asset_sig_preview">No image</div>
+              <input id="asset_by" type="file" name="asset_by" accept="image/*" class="signature-input" />
+            </div>
+          </td>
+
+          <td class="action">
+            <button type="button" class="section-save" id="assetSaveBtn">SAVE</button>
+          </td>
+        </tr>
+
+        <!-- Domain Registration -->
+        <tr id="domainRow">
+          <td class="section-name">Domain Registration</td>
+          <td class="details">
+            <div class="dotted-box">
+              <div class="row">
+                <label><input id="join_domain" type="checkbox" name="join_domain" /> Join Domain</label>
+              </div>
+
+              <div class="row">
+                <label><input id="domain_others_checkbox" type="checkbox" name="domain_others_checkbox" /> Others</label>
+                <input id="domain_others_text" type="text" name="domain_others_text" placeholder="Others" style="flex:1" />
+              </div>
+            </div>
+          </td>
+
+          <td class="dates">
+            <span class="eval-dt-display hidden" id="domain_reg_dt"></span>
+          </td>
+
+          <td class="performed">
+            <div class="section-perform">
+              <div class="signature-preview" id="domain_sig_preview">No image</div>
+              <input id="domain_by" type="file" name="domain_by" accept="image/*" class="signature-input" />
+            </div>
+          </td>
+
+          <td class="action">
+            <button type="button" class="section-save" id="domainSaveBtn">SAVE</button>
+          </td>
+        </tr>
+
+        <!-- Network Registration -->
+        <tr id="netRow">
+          <td class="section-name">Network Registration</td>
+          <td class="details">
+            <div class="dotted-box">
+              <div class="row">
+                <div class="small-label">NW Auth.:</div>
+                <label><input id="auth_gid" type="checkbox" name="auth_gid" /> GID</label>
+                <label><input id="auth_mac" type="checkbox" name="auth_mac" /> MAC</label>
+                <label><input id="auth_reject" type="checkbox" name="auth_reject" /> REJECT</label>
+              </div>
+
+              <div class="row">
+                <div class="small-label">IP Setting:</div>
+                <label><input id="ip_static" type="radio" name="ip_mode" value="static" /> STATIC</label>
+                <label style="margin-left:10px;"><input id="ip_dhcp" type="radio" name="ip_mode" value="dhcp" /> DHCP</label>
+              </div>
+
+              <div class="row">
+                <div class="small-label">IP Address:</div>
+                <input id="ip_address" type="text" name="ip_address" placeholder="e.g. 192.168.1.100" />
+              </div>
+            </div>
+          </td>
+
+          <td class="dates">
+            <span class="eval-dt-display hidden" id="net_reg_dt"></span>
+          </td>
+
+          <td class="performed">
+            <div class="section-perform">
+              <div class="signature-preview" id="net_sig_preview">No image</div>
+              <input id="net_by" type="file" name="net_by" accept="image/*" class="signature-input" />
+            </div>
+          </td>
+
+          <td class="action">
+            <button type="button" class="section-save" id="netSaveBtn">SAVE</button>
+          </td>
+        </tr>
+
+      </table>
+    </div>
+
+    <div class="registration evaluation-section">
+      <p class="reg-title">[ Device Evaluation for New Computer ]</p>
+
+      <table class="eval">
+        <tr>
+          <th class="eval-section">Section</th>
+          <th class="eval-point">Checking Point</th>
+          <th class="eval-check">Evaluation</th>
+          <th class="eval-dt">Date &amp; Time</th>
+          <th class="eval-section">Section</th>
+          <th class="eval-point">Checking Point</th>
+          <th class="eval-check">Evaluation</th>
+          <th class="eval-dt">Date &amp; Time</th>
+        </tr>
+
+        <tr>
+          <td class="eval-section" rowspan="2">OS Installation</td>
+          <td>Latest OS Image (Clone image)</td>
+          <td class="eval-check"><input type="checkbox" id="eval_os_clone" name="eval_os_clone" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_os_clone_dt"></span></td>
+          <td class="eval-section" rowspan="11">Standard Installation</td>
+          <td>PDF Reader</td>
+          <td class="eval-check"><input type="checkbox" id="eval_pdf" name="eval_pdf" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_pdf_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Fresh Install using latest ISO</td>
+          <td class="eval-check"><input type="checkbox" id="eval_os_iso" name="eval_os_iso" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_os_iso_dt"></span></td>
+          <td>7-zip</td>
+          <td class="eval-check"><input type="checkbox" id="eval_7zip" name="eval_7zip" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_7zip_dt"></span></td>
+        </tr>
+
+        <tr>
+          <td class="eval-section" rowspan="7">Burn-in Testing<br /><span style="font-weight:400;font-size:11px;">(Boot machine and run OEM Hardware Diagnostic tool)</span></td>
+          <td>CPU</td>
+          <td class="eval-check"><input type="checkbox" id="eval_cpu" name="eval_cpu" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_cpu_dt"></span></td>
+          <td>PB2019 Components</td>
+          <td class="eval-check"><input type="checkbox" id="eval_pb2019" name="eval_pb2019" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_pb2019_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Memory</td>
+          <td class="eval-check"><input type="checkbox" id="eval_memory" name="eval_memory" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_memory_dt"></span></td>
+          <td>ImageMagick</td>
+          <td class="eval-check"><input type="checkbox" id="eval_imagemagick" name="eval_imagemagick" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_imagemagick_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Hard Drive</td>
+          <td class="eval-check"><input type="checkbox" id="eval_hdd" name="eval_hdd" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_hdd_dt"></span></td>
+          <td>Word Web</td>
+          <td class="eval-check"><input type="checkbox" id="eval_wordweb" name="eval_wordweb" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_wordweb_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Graphic /Display</td>
+          <td class="eval-check"><input type="checkbox" id="eval_display" name="eval_display" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_display_dt"></span></td>
+          <td>VLT Web</td>
+          <td class="eval-check"><input type="checkbox" id="eval_vltweb" name="eval_vltweb" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_vltweb_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Network Card</td>
+          <td class="eval-check"><input type="checkbox" id="eval_nic" name="eval_nic" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_nic_dt"></span></td>
+          <td>CompReg</td>
+          <td class="eval-check"><input type="checkbox" id="eval_compreg" name="eval_compreg" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_compreg_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Keyboard</td>
+          <td class="eval-check"><input type="checkbox" id="eval_keyboard" name="eval_keyboard" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_keyboard_dt"></span></td>
+          <td>DPE Monitoring System</td>
+          <td class="eval-check"><input type="checkbox" id="eval_dpe" name="eval_dpe" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_dpe_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Mouse</td>
+          <td class="eval-check"><input type="checkbox" id="eval_mouse" name="eval_mouse" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_mouse_dt"></span></td>
+          <td>OCS Inventory</td>
+          <td class="eval-check"><input type="checkbox" id="eval_ocs" name="eval_ocs" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_ocs_dt"></span></td>
+        </tr>
+
+        <tr>
+          <td class="eval-section" rowspan="2">Restrictions</td>
+          <td>Computer Chassis Lock</td>
+          <td class="eval-check"><input type="checkbox" id="eval_chassis_lock" name="eval_chassis_lock" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_chassis_lock_dt"></span></td>
+          <td>AssetView</td>
+          <td class="eval-check"><input type="checkbox" id="eval_assetview" name="eval_assetview" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_assetview_dt"></span></td>
+        </tr>
+        <tr>
+          <td>BIOS Lock</td>
+          <td class="eval-check"><input type="checkbox" id="eval_bios_lock" name="eval_bios_lock" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_bios_lock_dt"></span></td>
+          <td>SAP</td>
+          <td class="eval-check"><input type="checkbox" id="eval_sap" name="eval_sap" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_sap_dt"></span></td>
+        </tr>
+
+        <tr>
+          <td class="eval-section" rowspan="8">Connected Machine / Device</td>
+          <td>Machine</td>
+          <td class="eval-check"><input type="checkbox" id="mid_dev_machine" name="mid_dev_machine" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_dev_machine_dt"></span></td>
+          <td class="eval-section" rowspan="7">Additional Installation</td>
+          <td>CyberReason</td>
+          <td class="eval-check"><input type="checkbox" id="eval_cyberreason" name="eval_cyberreason" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_cyberreason_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Weighing Scale</td>
+          <td class="eval-check"><input type="checkbox" id="mid_weighing" name="mid_weighing" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_weighing_dt"></span></td>
+          <td>DLP</td>
+          <td class="eval-check"><input type="checkbox" id="eval_dlp" name="eval_dlp" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_dlp_dt"></span></td>
+        </tr>
+        <tr>
+          <td>MSS Printer</td>
+          <td class="eval-check"><input type="checkbox" id="mid_mss" name="mid_mss" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_mss_dt"></span></td>
+          <td>Trelix Security</td>
+          <td class="eval-check"><input type="checkbox" id="eval_trelix" name="eval_trelix" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="eval_trelix_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Barcode Printer</td>
+          <td class="eval-check"><input type="checkbox" id="mid_barcode" name="mid_barcode" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_barcode_dt"></span></td>
+          <td>WiseAlert</td>
+          <td class="eval-check"><input type="checkbox" id="mid_wisealert" name="mid_wisealert" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_wisealert_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Viscometer</td>
+          <td class="eval-check"><input type="checkbox" id="mid_viscometer" name="mid_viscometer" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_viscometer_dt"></span></td>
+          <td>Monitoring Agent</td>
+          <td class="eval-check"><input type="checkbox" id="mid_monitoring" name="mid_monitoring" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_monitoring_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Keyence</td>
+          <td class="eval-check"><input type="checkbox" id="mid_keyence" name="mid_keyence" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_keyence_dt"></span></td>
+          <td>SkyHigh Client Proxy (For Laptop)</td>
+          <td class="eval-check"><input type="checkbox" id="mid_skyhigh" name="mid_skyhigh" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_skyhigh_dt"></span></td>
+        </tr>
+        <tr>
+          <td>OnePiece</td>
+          <td class="eval-check"><input type="checkbox" id="mid_onepiece" name="mid_onepiece" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_onepiece_dt"></span></td>
+          <td>Webex (For Laptop)</td>
+          <td class="eval-check"><input type="checkbox" id="mid_webex" name="mid_webex" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_webex_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Hioki</td>
+          <td class="eval-check"><input type="checkbox" id="mid_hioki" name="mid_hioki" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_hioki_dt"></span></td>
+          <td class="eval-section" rowspan="1">Other Software Application<br /><span style="font-weight:400;font-size:11px;">(Pls. Specify)</span></td>
+          <td>Soliton Manager (For Laptop)</td>
+          <td class="eval-check"><input type="checkbox" id="mid_soliton" name="mid_soliton" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_soliton_dt"></span></td>
+        </tr>
+
+        <tr>
+          <td class="eval-section" rowspan="8">Security and Control</td>
+          <td>Enable Remote Registry (Automatic)</td>
+          <td class="eval-check"><input type="checkbox" id="mid_remote_reg" name="mid_remote_reg" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_remote_reg_dt"></span></td>
+          <td colspan="4" class="eval-merged-empty"></td>
+        </tr>
+        <tr>
+          <td>Disable User Account Control</td>
+          <td class="eval-check"><input type="checkbox" id="mid_uac" name="mid_uac" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_uac_dt"></span></td>
+          <td class="eval-section" rowspan="4">Asset Tags</td>
+          <td>Device Name Stickers</td>
+          <td class="eval-check"><input type="checkbox" id="mid_dev_sticker" name="mid_dev_sticker" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_dev_sticker_dt"></span></td>
+        </tr>
+        <tr>
+          <td>OU Assignment (PTY Computers)</td>
+          <td class="eval-check"><input type="checkbox" id="mid_ou" name="mid_ou" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_ou_dt"></span></td>
+          <td>Office Sticker</td>
+          <td class="eval-check"><input type="checkbox" id="mid_office_sticker" name="mid_office_sticker" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_office_sticker_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Update host file</td>
+          <td class="eval-check"><input type="checkbox" id="mid_hosts" name="mid_hosts" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_hosts_dt"></span></td>
+          <td>Don't Bring outside PTY sticker</td>
+          <td class="eval-check"><input type="checkbox" id="mid_pty_sticker" name="mid_pty_sticker" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_pty_sticker_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Disable Automatic Updates</td>
+          <td class="eval-check"><input type="checkbox" id="mid_no_updates" name="mid_no_updates" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_no_updates_dt"></span></td>
+          <td>WW Asset No. Sticker</td>
+          <td class="eval-check"><input type="checkbox" id="mid_ww_sticker" name="mid_ww_sticker" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_ww_sticker_dt"></span></td>
+        </tr>
+        <tr>
+          <td>Encryption (Laptop Only):</td>
+          <td class="eval-check"><input type="checkbox" id="mid_encryption" name="mid_encryption" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_encryption_dt"></span></td>
+          <td colspan="4" class="eval-merged-empty"></td>
+        </tr>
+        <tr>
+          <td>DataLossPrevention (DLP):</td>
+          <td class="eval-check"><input type="checkbox" id="mid_dlp" name="mid_dlp" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_dlp_dt"></span></td>
+          <td colspan="4" class="eval-merged-empty"></td>
+        </tr>
+        <tr>
+          <td>VPN (Laptop Only):</td>
+          <td class="eval-check"><input type="checkbox" id="mid_vpn" name="mid_vpn" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="mid_vpn_dt"></span></td>
+          <td colspan="4" class="eval-merged-empty"></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="registration evaluation-section old-computer-block">
+      <p class="reg-title">[ Device Evaluation for Old Computer ]</p>
+
+      <table class="eval eval-old">
+        <tr>
+          <th class="eval-point-col">Checking Point</th>
+          <th class="eval-check">Evaluation</th>
+          <th class="eval-dt">Date &amp; Time</th>
+        </tr>
+
+        <tr>
+          <td class="old-section-head" colspan="3">Computer Location</td>
+        </tr>
+        <tr>
+          <td class="old-item-label">Production</td>
+          <td class="eval-check"><input type="checkbox" id="old_loc_production" name="old_loc_production" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_loc_production_dt"></span></td>
+        </tr>
+        <tr>
+          <td class="old-item-label">Office</td>
+          <td class="eval-check"><input type="checkbox" id="old_loc_office" name="old_loc_office" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_loc_office_dt"></span></td>
+        </tr>
+
+        <tr>
+          <td class="old-section-head" colspan="3">Computer Mount Configuration</td>
+        </tr>
+        <tr>
+          <td class="old-item-label">Table Top</td>
+          <td class="eval-check"><input type="checkbox" id="old_mount_tabletop" name="old_mount_tabletop" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_mount_tabletop_dt"></span></td>
+        </tr>
+        <tr>
+          <td class="old-item-label">Wall Mount</td>
+          <td class="eval-check"><input type="checkbox" id="old_mount_wall" name="old_mount_wall" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_mount_wall_dt"></span></td>
+        </tr>
+
+        <tr>
+          <td class="old-section-head" colspan="3">Connected Machine / Device</td>
+        </tr>
+        <tr>
+          <td class="old-item-label">Machine</td>
+          <td class="eval-check"><input type="checkbox" id="old_dev_machine" name="old_dev_machine" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_dev_machine_dt"></span></td>
+        </tr>
+        <tr>
+          <td class="old-item-label">Weighing Scale</td>
+          <td class="eval-check"><input type="checkbox" id="old_dev_weighing" name="old_dev_weighing" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_dev_weighing_dt"></span></td>
+        </tr>
+        <tr>
+          <td class="old-item-label">MSS Printer</td>
+          <td class="eval-check"><input type="checkbox" id="old_dev_mss" name="old_dev_mss" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_dev_mss_dt"></span></td>
+        </tr>
+        <tr>
+          <td class="old-item-label">Barcode Printer</td>
+          <td class="eval-check"><input type="checkbox" id="old_dev_barcode" name="old_dev_barcode" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_dev_barcode_dt"></span></td>
+        </tr>
+        <tr>
+          <td class="old-item-label">Viscometer</td>
+          <td class="eval-check"><input type="checkbox" id="old_dev_viscometer" name="old_dev_viscometer" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_dev_viscometer_dt"></span></td>
+        </tr>
+        <tr>
+          <td class="old-item-label">Keyence</td>
+          <td class="eval-check"><input type="checkbox" id="old_dev_keyence" name="old_dev_keyence" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_dev_keyence_dt"></span></td>
+        </tr>
+        <tr>
+          <td class="old-item-label">OnePiece</td>
+          <td class="eval-check"><input type="checkbox" id="old_dev_onepiece" name="old_dev_onepiece" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_dev_onepiece_dt"></span></td>
+        </tr>
+        <tr>
+          <td class="old-item-label">Hioki</td>
+          <td class="eval-check"><input type="checkbox" id="old_dev_hioki" name="old_dev_hioki" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_dev_hioki_dt"></span></td>
+        </tr>
+
+        <tr>
+          <td class="old-section-head" colspan="3">INSTALLED APPLICATION</td>
+        </tr>
+        <tr>
+          <td colspan="3" class="appwiz-upload">
+            <p class="appwiz-hint">Upload screenshot of <strong>appwiz.cpl</strong> (Programs and Features) from the old computer</p>
+            <div class="appwiz-preview" id="old_appwiz_preview">No image uploaded</div>
+            <input type="file" id="old_appwiz" name="old_appwiz" accept="image/*" class="appwiz-input" />
+            <span class="signature-clear" id="old_appwiz_clear">Clear image</span>
+          </td>
+        </tr>
+      </table>
+
+      <div class="old-signoff">
+        <table class="signoff">
+          <tr>
+            <td>
+              <div class="section-perform">
+                <div class="signature-preview" id="old_eval_sig_preview">EN</div>
+                <input id="old_eval_by" type="file" name="old_eval_by" accept="image/*" class="signature-input" />
+              </div>
+              <div class="sig-label">Evaluated By:</div>
+            </td>
+            <td>
+              <div class="section-perform">
+                <div class="signature-preview" id="old_checked_sig_preview">SV</div>
+                <input id="old_checked_by" type="file" name="old_checked_by" accept="image/*" class="signature-input" />
+              </div>
+              <div class="sig-label">Checked</div>
+            </td>
+            <td>
+              <div class="section-perform">
+                <div class="signature-preview" id="old_approved_sig_preview">SM</div>
+                <input id="old_approved_by" type="file" name="old_approved_by" accept="image/*" class="signature-input" />
+              </div>
+              <div class="sig-label">Approved</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <input type="submit" style="display:none" />
+  </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Format datetime for display: YYYY-MM-DD HH:MM
+  function formatDateTime(dateStr) {
+    if (!dateStr) return '-';
+    const parts = dateStr.split(/[-T:]/).map(Number);
+    if (parts.length < 5) return dateStr;
+    const d = new Date(parts[0], parts[1]-1, parts[2], parts[3], parts[4]);
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0')
+           + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }
+
+  // Format for datetime-local input: YYYY-MM-DDTHH:MM
+  function toLocalDatetimeInput(date) {
+    const tzOffset = date.getTimezoneOffset() * 60000;
+    return new Date(date - tzOffset).toISOString().slice(0,16);
+  }
+
+  function saveKey(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function loadKey(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+
+  // elements
+  const formDate = document.getElementById('formDate');
+  const form = document.getElementById('deployForm');
+
+  const osSelect = document.getElementById('osSelect');
+  const assetSaveBtn = document.getElementById('assetSaveBtn');
+  const hwNo = document.getElementById('hw_no');
+  const assetByFile = document.getElementById('asset_by');
+  const assetSigPreview = document.getElementById('asset_sig_preview');
+
+  const assetRow = document.getElementById('assetRow');
+  const domainRow = document.getElementById('domainRow');
+  const domainSaveBtn = document.getElementById('domainSaveBtn');
+  const domainByFile = document.getElementById('domain_by');
+  const domainSigPreview = document.getElementById('domain_sig_preview');
+
+  const netRow = document.getElementById('netRow');
+  const netSaveBtn = document.getElementById('netSaveBtn');
+  const netByFile = document.getElementById('net_by');
+  const netSigPreview = document.getElementById('net_sig_preview');
+
+  // Set top date on load if empty
+  if (!formDate.value) {
+    const today = new Date();
+    formDate.value = today.toISOString().slice(0,10);
+    saveKey('deploy_formDate', formDate.value);
+  }
+
+  // Helper to display signature and hide file input
+  function displaySig(preview, input, dataUrl) {
+    preview.innerHTML = '<img src="' + dataUrl + '" alt="" />';
+    preview.classList.add('has-image');
+    if (input && input.classList) input.classList.add('hidden');
+  }
+
+  function displayAppwizImage(dataUrl) {
+    const preview = document.getElementById('old_appwiz_preview');
+    preview.innerHTML = '<img src="' + dataUrl + '" alt="appwiz.cpl screenshot" />';
+    preview.classList.add('has-image');
+  }
+
+  function clearAppwizImage() {
+    const preview = document.getElementById('old_appwiz_preview');
+    const input = document.getElementById('old_appwiz');
+    preview.innerHTML = 'No image uploaded';
+    preview.classList.remove('has-image');
+    input.value = '';
+    saveKey('deploy_old_appwiz', '');
+  }
+
+  // load persisted values
+  function loadPersisted(){
+    const fd = loadKey('deploy_formDate'); if (fd) formDate.value = fd;
+    const v_old = loadKey('deploy_old_device'); if (v_old) document.getElementById('old_device').value = v_old;
+    const v_new = loadKey('deploy_new_device'); if (v_new) document.getElementById('new_device').value = v_new;
+    const v_dept = loadKey('deploy_department'); if (v_dept) document.getElementById('department').value = v_dept;
+    const v_cust = loadKey('deploy_custodian'); if (v_cust) document.getElementById('custodian').value = v_cust;
+    const v_loc = loadKey('deploy_location'); if (v_loc) document.getElementById('location').value = v_loc;
+    const v_req = loadKey('deploy_request_no'); if (v_req) document.getElementById('request_no').value = v_req;
+    const v_hw = loadKey('deploy_hw_no'); if (v_hw) hwNo.value = v_hw;
+
+    const has_os = loadKey('deploy_has_os'); if (has_os === 'true') document.getElementById('has_os').checked = true;
+    const has_office = loadKey('deploy_has_office'); if (has_office === 'true') document.getElementById('has_office').checked = true;
+    const others_cb = loadKey('deploy_others_checkbox'); if (others_cb === 'true') document.getElementById('others_checkbox').checked = true;
+    const join_domain = loadKey('deploy_join_domain'); if (join_domain === 'true') document.getElementById('join_domain').checked = true;
+    const domain_others_cb = loadKey('deploy_domain_others_checkbox'); if (domain_others_cb === 'true') document.getElementById('domain_others_checkbox').checked = true;
+    const auth_gid = loadKey('deploy_auth_gid'); if (auth_gid === 'true') document.getElementById('auth_gid').checked = true;
+    const auth_mac = loadKey('deploy_auth_mac'); if (auth_mac === 'true') document.getElementById('auth_mac').checked = true;
+    const auth_reject = loadKey('deploy_auth_reject'); if (auth_reject === 'true') document.getElementById('auth_reject').checked = true;
+
+    const aDt = loadKey('deploy_asset_reg_dt') || loadKey('deploy_asset_end') || loadKey('deploy_asset_start');
+    if (aDt) saveKey('deploy_asset_reg_dt', aDt);
+    syncRegRowDateTime('asset', true);
+    const aSig = loadKey('deploy_asset_sig'); if (aSig) displaySig(assetSigPreview, assetByFile, aSig);
+
+    const dDt = loadKey('deploy_domain_reg_dt') || loadKey('deploy_domain_end') || loadKey('deploy_domain_start');
+    if (dDt) saveKey('deploy_domain_reg_dt', dDt);
+    syncRegRowDateTime('domain', true);
+    const dSig = loadKey('deploy_domain_sig'); if (dSig) displaySig(domainSigPreview, domainByFile, dSig);
+
+    const nDt = loadKey('deploy_net_reg_dt') || loadKey('deploy_net_end') || loadKey('deploy_net_start');
+    if (nDt) saveKey('deploy_net_reg_dt', nDt);
+    syncRegRowDateTime('net', true);
+    const nSig = loadKey('deploy_net_sig'); if (nSig) displaySig(netSigPreview, netByFile, nSig);
+
+    const oldEvalSig = loadKey('deploy_old_eval_sig');
+    if (oldEvalSig) displaySig(document.getElementById('old_eval_sig_preview'), document.getElementById('old_eval_by'), oldEvalSig);
+    const oldCheckedSig = loadKey('deploy_old_checked_sig');
+    if (oldCheckedSig) displaySig(document.getElementById('old_checked_sig_preview'), document.getElementById('old_checked_by'), oldCheckedSig);
+    const oldApprovedSig = loadKey('deploy_old_approved_sig');
+    if (oldApprovedSig) displaySig(document.getElementById('old_approved_sig_preview'), document.getElementById('old_approved_by'), oldApprovedSig);
+
+    const oldAppwiz = loadKey('deploy_old_appwiz');
+    if (oldAppwiz) displayAppwizImage(oldAppwiz);
+
+    const os = loadKey('deploy_os'); if (os) osSelect.value = os;
+    const office = loadKey('deploy_office'); if (office) document.getElementById('office').value = office;
+    const others_text = loadKey('deploy_others_text'); if (others_text) document.getElementById('others_text').value = others_text;
+    const ip_address = loadKey('deploy_ip_address'); if (ip_address) document.getElementById('ip_address').value = ip_address;
+
+    document.querySelectorAll('.evaluation-section input[type="text"]').forEach(function(el) {
+      const saved = loadKey('deploy_' + el.id);
+      if (saved !== null) el.value = saved;
+    });
+
+    document.querySelectorAll('.evaluation-section .eval-check input[type="checkbox"]').forEach(function(cb) {
+      const saved = loadKey('deploy_' + cb.id);
+      if (saved === 'true') cb.checked = true;
+      syncEvalDateTime(cb, true);
+    });
+  }
+
+  function syncRegRowDateTime(section, isLoad) {
+    const row = document.getElementById(section + 'Row');
+    const dtEl = document.getElementById(section + '_reg_dt');
+    if (!row || !dtEl) return;
+
+    const anyChecked = Array.from(row.querySelectorAll('input[type="checkbox"]')).some(function(cb) {
+      return cb.checked;
+    });
+
+    if (anyChecked) {
+      let val = loadKey('deploy_' + section + '_reg_dt');
+      if (!val && !isLoad) {
+        val = toLocalDatetimeInput(new Date());
+        saveKey('deploy_' + section + '_reg_dt', val);
+      }
+      if (val) dtEl.textContent = formatDateTime(val);
+      dtEl.classList.remove('hidden');
+    } else {
+      dtEl.textContent = '';
+      dtEl.classList.add('hidden');
+    }
+  }
+
+  function stampRegRowDateTime(section) {
+    const val = toLocalDatetimeInput(new Date());
+    const dtEl = document.getElementById(section + '_reg_dt');
+    saveKey('deploy_' + section + '_reg_dt', val);
+    if (dtEl) {
+      dtEl.textContent = formatDateTime(val);
+      dtEl.classList.remove('hidden');
+    }
+  }
+
+  function evalDateTimeId(checkboxId) {
+    return checkboxId.endsWith('_chk')
+      ? checkboxId.replace(/_chk$/, '_dt')
+      : checkboxId + '_dt';
+  }
+
+  function syncEvalDateTime(checkbox, isLoad) {
+    const dtId = evalDateTimeId(checkbox.id);
+    const dtEl = document.getElementById(dtId);
+    if (!dtEl) return;
+
+    if (checkbox.checked) {
+      let val = loadKey('deploy_' + dtId);
+      if (!val && !isLoad) {
+        val = toLocalDatetimeInput(new Date());
+        saveKey('deploy_' + dtId, val);
+      }
+      if (val) dtEl.textContent = formatDateTime(val);
+      dtEl.classList.remove('hidden');
+    } else {
+      dtEl.textContent = '';
+      dtEl.classList.add('hidden');
+    }
+  }
+  loadPersisted();
+
+  document.querySelectorAll('.evaluation-section input[type="text"]').forEach(function(el) {
+    el.addEventListener('change', function() {
+      saveKey('deploy_' + el.id, el.value);
+    });
+  });
+
+  document.querySelectorAll('.evaluation-section .eval-check input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      saveKey('deploy_' + cb.id, String(cb.checked));
+      syncEvalDateTime(cb, false);
+    });
+  });
+
+  document.querySelectorAll('.registration-section input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      saveKey('deploy_' + cb.id, String(cb.checked));
+      if (cb.closest('#assetRow')) syncRegRowDateTime('asset', false);
+      if (cb.closest('#domainRow')) syncRegRowDateTime('domain', false);
+      if (cb.closest('#netRow')) syncRegRowDateTime('net', false);
+    });
+  });
+
+  // File input change handlers - preview signature
+  function setupFileInput(fileInput, preview, storageKey) {
+    fileInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const dataUrl = event.target.result;
+          displaySig(preview, fileInput, dataUrl);
+          saveKey(storageKey, dataUrl);
+          console.log('Signature image saved for', storageKey);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+
+  setupFileInput(assetByFile, assetSigPreview, 'deploy_asset_sig');
+  setupFileInput(domainByFile, domainSigPreview, 'deploy_domain_sig');
+  setupFileInput(netByFile, netSigPreview, 'deploy_net_sig');
+  setupFileInput(document.getElementById('old_eval_by'), document.getElementById('old_eval_sig_preview'), 'deploy_old_eval_sig');
+  setupFileInput(document.getElementById('old_checked_by'), document.getElementById('old_checked_sig_preview'), 'deploy_old_checked_sig');
+  setupFileInput(document.getElementById('old_approved_by'), document.getElementById('old_approved_sig_preview'), 'deploy_old_approved_sig');
+
+  document.getElementById('old_appwiz').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      const dataUrl = event.target.result;
+      displayAppwizImage(dataUrl);
+      saveKey('deploy_old_appwiz', dataUrl);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('old_appwiz_clear').addEventListener('click', clearAppwizImage);
+
+  // persist inputs on change
+  ['old_device','new_device','department','custodian','location','request_no','hw_no','office','others_text','ip_address'].forEach(id=>{
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', ()=> saveKey('deploy_'+id, el.value));
+  });
+  formDate.addEventListener('change', e => saveKey('deploy_formDate', e.target.value));
+
+  ['has_office','has_os','join_domain','auth_gid','auth_mac','auth_reject','others_checkbox','domain_others_checkbox'].forEach(id=>{
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', ()=> saveKey('deploy_'+id, el.checked));
+  });
+
+  osSelect.addEventListener('change', function() {
+    saveKey('deploy_os', osSelect.value || '');
+    saveKey('deploy_has_os', document.getElementById('has_os').checked);
+  });
+
+  ['ip_static','ip_dhcp'].forEach(id=>{
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', ()=> {
+      if (document.getElementById('ip_static').checked) saveKey('deploy_ip_mode','static');
+      if (document.getElementById('ip_dhcp').checked) saveKey('deploy_ip_mode','dhcp');
+    });
+  });
+
+  // Save button handlers
+  assetSaveBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    saveKey('deploy_hw_no', hwNo.value || '');
+    stampRegRowDateTime('asset');
+    saveKey('deploy_office', document.getElementById('office').value || '');
+    saveKey('deploy_others_text', document.getElementById('others_text').value || '');
+  });
+
+  domainSaveBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    stampRegRowDateTime('domain');
+    saveKey('deploy_join_domain', document.getElementById('join_domain').checked);
+    saveKey('deploy_domain_others_text', document.getElementById('domain_others_text').value || '');
+  });
+
+  netSaveBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    stampRegRowDateTime('net');
+    saveKey('deploy_auth_gid', document.getElementById('auth_gid').checked);
+    saveKey('deploy_auth_mac', document.getElementById('auth_mac').checked);
+    saveKey('deploy_auth_reject', document.getElementById('auth_reject').checked);
+    if (document.getElementById('ip_static').checked) saveKey('deploy_ip_mode','static');
+    if (document.getElementById('ip_dhcp').checked) saveKey('deploy_ip_mode','dhcp');
+    saveKey('deploy_ip_address', document.getElementById('ip_address').value || '');
+  });
+
+});
+</script>
+
+</body>
+</html>
