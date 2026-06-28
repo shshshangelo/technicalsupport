@@ -35,7 +35,7 @@
   }
   .company-name{
     text-align:center;
-    font-size:14px;
+    font-size:19px;
     font-weight:700;
     margin:0 0 14px 0;
     color:#cc0000;
@@ -273,6 +273,10 @@
     display:none;
   }
 
+  table.eval-old{
+    width:50%;
+    table-layout:fixed;
+  }
   table.eval-old .eval-point-col{ width:55%; }
   table.eval-old .eval-check{ width:12%; }
   table.eval-old .eval-dt{ width:33%; }
@@ -285,16 +289,16 @@
   table.eval-old .old-item-label{
     padding-left:18px;
   }
+  table.eval-old td.eval-merged-empty{
+    border-left:none;
+    border-top:none;
+    background:transparent;
+  }
   td.eval-merged-empty{
     border-left:none;
     border-top:none;
     background:transparent;
     padding:0;
-  }
-
-  table.eval-old{
-    width:100%;
-    table-layout:fixed;
   }
 
   .old-signoff{
@@ -328,7 +332,6 @@
 
 <div class="sheet">
   <h1 class="title">IS Computer Deployment Tracking and Evaluation Sheet</h1>
-  <p class="company-name">TAIYO YUDEN (PHILIPPINES), INC.</p>
 
   <form id="deployForm" autocomplete="off">
     <table class="top">
@@ -778,20 +781,6 @@
         </tr>
 
         <tr>
-          <td class="old-section-head" colspan="3">Computer Mount Configuration</td>
-        </tr>
-        <tr>
-          <td class="old-item-label">Table Top</td>
-          <td class="eval-check"><input type="checkbox" id="old_mount_tabletop" name="old_mount_tabletop" /></td>
-          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_mount_tabletop_dt"></span></td>
-        </tr>
-        <tr>
-          <td class="old-item-label">Wall Mount</td>
-          <td class="eval-check"><input type="checkbox" id="old_mount_wall" name="old_mount_wall" /></td>
-          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_mount_wall_dt"></span></td>
-        </tr>
-
-        <tr>
           <td class="old-section-head" colspan="3">Connected Machine / Device</td>
         </tr>
         <tr>
@@ -836,6 +825,20 @@
         </tr>
 
         <tr>
+          <td class="old-section-head" colspan="3">Computer Mount Configuration</td>
+        </tr>
+        <tr>
+          <td class="old-item-label">Table Top</td>
+          <td class="eval-check"><input type="checkbox" id="old_mount_tabletop" name="old_mount_tabletop" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_mount_tabletop_dt"></span></td>
+        </tr>
+        <tr>
+          <td class="old-item-label">Wall Mount</td>
+          <td class="eval-check"><input type="checkbox" id="old_mount_wall" name="old_mount_wall" /></td>
+          <td class="eval-dt"><span class="eval-dt-display hidden" id="old_mount_wall_dt"></span></td>
+        </tr>
+
+        <tr>
           <td class="old-section-head" colspan="3">INSTALLED APPLICATION</td>
         </tr>
         <tr>
@@ -863,23 +866,26 @@
                 <div class="signature-preview" id="old_checked_sig_preview">SV</div>
                 <input id="old_checked_by" type="file" name="old_checked_by" accept="image/*" class="signature-input" />
               </div>
-              <div class="sig-label">Checked</div>
+              <div class="sig-label">Checked By:</div>
             </td>
             <td>
               <div class="section-perform">
                 <div class="signature-preview" id="old_approved_sig_preview">SM</div>
                 <input id="old_approved_by" type="file" name="old_approved_by" accept="image/*" class="signature-input" />
               </div>
-              <div class="sig-label">Approved</div>
+              <div class="sig-label">Approved By:</div>
             </td>
           </tr>
         </table>
       </div>
     </div>
 
+    
     <input type="submit" style="display:none" />
   </form>
 </div>
+<br>
+<p class="company-name">TAIYO YUDEN (PHILIPPINES), INC.</p>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -918,6 +924,9 @@ document.addEventListener('DOMContentLoaded', function() {
   const form = document.getElementById('deployForm');
 
   const osSelect = document.getElementById('osSelect');
+  const officeSelect = document.getElementById('office');
+  const hasOsCb = document.getElementById('has_os');
+  const hasOfficeCb = document.getElementById('has_office');
   const assetSaveBtn = document.getElementById('assetSaveBtn');
   const hwNo = document.getElementById('hw_no');
   const assetByFile = document.getElementById('asset_by');
@@ -966,10 +975,31 @@ document.addEventListener('DOMContentLoaded', function() {
     saveKey('deploy_old_appwiz', '');
   }
 
+  function syncOsOfficeGates() {
+    if (!osSelect.value) {
+      hasOsCb.checked = false;
+      hasOsCb.disabled = true;
+      saveKey('deploy_has_os', false);
+    } else {
+      hasOsCb.disabled = false;
+    }
+
+    if (!officeSelect.value) {
+      hasOfficeCb.checked = false;
+      hasOfficeCb.disabled = true;
+      saveKey('deploy_has_office', false);
+    } else {
+      hasOfficeCb.disabled = false;
+    }
+
+    syncAssetRegDates(false);
+  }
+
   function initForm() {
     updateRegSaveButton(assetSigPreview, assetSaveBtn);
     updateRegSaveButton(domainSigPreview, domainSaveBtn);
     updateRegSaveButton(netSigPreview, netSaveBtn);
+    syncOsOfficeGates();
   }
 
   function showRegDateTime(el, val) {
@@ -1078,6 +1108,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
   document.querySelectorAll('.registration-section input[type="checkbox"]').forEach(function(cb) {
     cb.addEventListener('change', function() {
+      if (cb.id === 'has_os' && cb.checked && !osSelect.value) {
+        cb.checked = false;
+        osSelect.focus();
+        return;
+      }
+      if (cb.id === 'has_office' && cb.checked && !officeSelect.value) {
+        cb.checked = false;
+        officeSelect.focus();
+        return;
+      }
       saveKey('deploy_' + cb.id, String(cb.checked));
       if (cb.closest('#assetRow')) syncAssetRegDates(false);
       if (cb.closest('#domainRow')) syncRegRowStartDateTime('domain', false);
@@ -1137,7 +1177,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
   formDate.addEventListener('change', e => saveKey('deploy_formDate', e.target.value));
 
-  ['has_office','has_os','join_domain','auth_gid','auth_mac','auth_reject','others_checkbox','domain_others_checkbox'].forEach(id=>{
+  ['join_domain','auth_gid','auth_mac','auth_reject','others_checkbox','domain_others_checkbox'].forEach(id=>{
     const el = document.getElementById(id);
     if (!el) return;
     el.addEventListener('change', ()=> saveKey('deploy_'+id, el.checked));
@@ -1145,7 +1185,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
   osSelect.addEventListener('change', function() {
     saveKey('deploy_os', osSelect.value || '');
-    saveKey('deploy_has_os', document.getElementById('has_os').checked);
+    syncOsOfficeGates();
+  });
+
+  officeSelect.addEventListener('change', function() {
+    saveKey('deploy_office', officeSelect.value || '');
+    syncOsOfficeGates();
   });
 
   ['ip_static','ip_dhcp'].forEach(id=>{
